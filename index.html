@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derechos Humanos - Escolaris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 20px;
+            /* Deshabilitar selección de texto */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(36, 75, 90, 0.15);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #244b5a 0%, #3a6a7a 100%);
+            padding: 30px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            background: rgba(219, 96, 21, 0.2);
+            border-radius: 50%;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .icon-computer {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #db6015;
+        }
+        
+        .icon-computer svg {
+            width: 40px;
+            height: 40px;
+            fill: #f7be00;
+        }
+        
+        .title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .title .orange {
+            color: #db6015;
+        }
+        
+        .title .white {
+            color: white;
+        }
+        
+        .logo {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #244b5a;
+            font-size: 1.3em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo .yellow {
+            color: #f7be00;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+        
+        .main-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .main-title h1 {
+            font-size: 2.5em;
+            color: #244b5a;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .instructions-box {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fc 100%);
+            border: 3px solid #244b5a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(36, 75, 90, 0.1);
+        }
+        
+        .lightbulb {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #b8a9e8 0%, #9b88d4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(184, 169, 232, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 15px rgba(184, 169, 232, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(184, 169, 232, 0.6); }
+        }
+        
+        .lightbulb svg {
+            width: 50px;
+            height: 50px;
+            fill: #244b5a;
+        }
+        
+        .instructions-text {
+            font-size: 1.15em;
+            line-height: 1.6;
+            color: #244b5a;
+        }
+        
+        /* Grid de secciones */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .section-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-1 .section-number {
+            background: linear-gradient(135deg, #5ec99f 0%, #4ab88a 100%);
+            border: 4px solid #3da877;
+        }
+        
+        .section-2 .section-number {
+            background: linear-gradient(135deg, #f7be00 0%, #e5b000 100%);
+            border: 4px solid #d4a200;
+        }
+        
+        .section-3 .section-number {
+            background: linear-gradient(135deg, #e99fc4 0%, #dc7fb5 100%);
+            border: 4px solid #d06fa5;
+        }
+        
+        .section-4 .section-number {
+            background: linear-gradient(135deg, #7ec8e3 0%, #5fb8d9 100%);
+            border: 4px solid #4aa8c9;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #244b5a;
+        }
+        
+        .section-subtitle {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            background: #f9f9f9;
+            /* PERMITIR selección de texto en textarea */
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #db6015;
+            background: white;
+        }
+        
+        .section-1 textarea:focus { border-color: #5ec99f; }
+        .section-2 textarea:focus { border-color: #f7be00; }
+        .section-3 textarea:focus { border-color: #e99fc4; }
+        .section-4 textarea:focus { border-color: #7ec8e3; }
+        
+        /* Información del estudiante */
+        .student-info {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fc 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .info-field label {
+            font-weight: bold;
+            color: #244b5a;
+            font-size: 0.95em;
+        }
+        
+        .info-field input {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            background: white;
+            /* PERMITIR selección de texto en inputs */
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        
+        .info-field input:focus {
+            outline: none;
+            border-color: #db6015;
+        }
+        
+        /* Botones */
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, #db6015 0%, #c55012 100%);
+            color: white;
+        }
+        
+        .btn-clear {
+            background: linear-gradient(135deg, #993921 0%, #85301c 100%);
+            color: white;
+        }
+        
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #244b5a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(36, 75, 90, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content h2 {
+            color: #244b5a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .btn-modal {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-confirm {
+            background: #db6015;
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: #ddd;
+            color: #244b5a;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .title {
+                font-size: 1.8em;
+            }
+            
+            .main-title h1 {
+                font-size: 1.8em;
+            }
+            
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Prevenir copiar/pegar */
+        textarea, input {
+            -webkit-touch-callout: text;
+            -webkit-user-select: text;
+            -khtml-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="title-section">
+                    <div class="icon-computer">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20,18c1.1,0,2-0.9,2-2V6c0-1.1-0.9-2-2-2H4C2.9,4,2,4.9,2,6v10c0,1.1,0.9,2,2,2H0v2h24v-2H20z M4,6h16v10H4V6z"/>
+                        </svg>
+                    </div>
+                    <h1 class="title">
+                        <span class="orange">TAREA</span> / <span class="white">INVESTIGACIÓN</span>
+                    </h1>
+                </div>
+                <div class="logo">
+                    ESCOL<span class="yellow">A</span>RIS
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <div class="main-title">
+                <h1>DERECHOS HUMANOS</h1>
+            </div>
+            
+            <!-- Instrucciones -->
+            <div class="instructions-box">
+                <div class="lightbulb">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/>
+                    </svg>
+                </div>
+                <div class="instructions-text">
+                    Completa el siguiente cuadro con el tema de <strong>"Los derechos humanos"</strong>. Recuerda escribir con tus propias palabras y utiliza los videos y lecturas de esta lección.
+                </div>
+            </div>
+            
+            <!-- Información del estudiante -->
+            <div class="student-info">
+                <div class="info-field">
+                    <label for="studentName">Nombre del estudiante:</label>
+                    <input type="text" id="studentName" placeholder="Escribe tu nombre completo">
+                </div>
+                <div class="info-field">
+                    <label for="studentDate">Fecha:</label>
+                    <input type="date" id="studentDate">
+                </div>
+            </div>
+            
+            <!-- Secciones -->
+            <div class="sections-grid">
+                <!-- Sección 1: Definición -->
+                <div class="section section-1">
+                    <div class="section-header">
+                        <div class="section-number">1</div>
+                        <div>
+                            <div class="section-title">Definición</div>
+                        </div>
+                    </div>
+                    <textarea id="definicion" placeholder="Escribe aquí tu definición de derechos humanos..."></textarea>
+                </div>
+                
+                <!-- Sección 2: Ejemplos -->
+                <div class="section section-2">
+                    <div class="section-header">
+                        <div class="section-number">2</div>
+                        <div>
+                            <div class="section-title">Ejemplos de</div>
+                            <div class="section-subtitle">derechos humanos</div>
+                        </div>
+                    </div>
+                    <textarea id="ejemplos" placeholder="Escribe ejemplos de derechos humanos..."></textarea>
+                </div>
+                
+                <!-- Sección 3: Reflexión -->
+                <div class="section section-3">
+                    <div class="section-header">
+                        <div class="section-number">3</div>
+                        <div>
+                            <div class="section-title">Reflexión</div>
+                        </div>
+                    </div>
+                    <textarea id="reflexion" placeholder="Escribe tu reflexión personal sobre los derechos humanos..."></textarea>
+                </div>
+                
+                <!-- Sección 4: Dudas -->
+                <div class="section section-4">
+                    <div class="section-header">
+                        <div class="section-number">4</div>
+                        <div>
+                            <div class="section-title">Dudas</div>
+                        </div>
+                    </div>
+                    <textarea id="dudas" placeholder="Escribe las dudas que tengas sobre el tema..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Botones de acción -->
+            <div class="actions">
+                <button class="btn btn-download" onclick="descargarPDF()">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Descargar Trabajo
+                </button>
+                <button class="btn btn-clear" onclick="mostrarModalLimpiar()">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                    Limpiar Todo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 Escolaris - Todos los derechos reservados
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación -->
+    <div class="modal" id="modalLimpiar">
+        <div class="modal-content">
+            <h2>⚠️ Confirmar acción</h2>
+            <p>¿Estás seguro que deseas borrar todo el contenido? Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-modal btn-confirm" onclick="limpiarFormulario()">Sí, borrar todo</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Prevenir copiar y pegar en textareas
+        document.addEventListener('DOMContentLoaded', function() {
+            const textareas = document.querySelectorAll('textarea');
+            
+            textareas.forEach(textarea => {
+                // Prevenir copiar
+                textarea.addEventListener('copy', function(e) {
+                    e.preventDefault();
+                    alert('⚠️ No está permitido copiar el texto de esta actividad.');
+                    return false;
+                });
+                
+                // Prevenir cortar
+                textarea.addEventListener('cut', function(e) {
+                    e.preventDefault();
+                    alert('⚠️ No está permitido cortar el texto de esta actividad.');
+                    return false;
+                });
+                
+                // Prevenir pegar
+                textarea.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    alert('⚠️ No está permitido pegar texto. Por favor, escribe con tus propias palabras.');
+                    return false;
+                });
+            });
+            
+            // Establecer fecha actual
+            document.getElementById('studentDate').valueAsDate = new Date();
+        });
+        
+        function descargarPDF() {
+            // Validar que haya contenido
+            const nombre = document.getElementById('studentName').value.trim();
+            const definicion = document.getElementById('definicion').value.trim();
+            const ejemplos = document.getElementById('ejemplos').value.trim();
+            const reflexion = document.getElementById('reflexion').value.trim();
+            const dudas = document.getElementById('dudas').value.trim();
+            
+            if (!nombre) {
+                alert('⚠️ Por favor, ingresa tu nombre antes de descargar.');
+                return;
+            }
+            
+            if (!definicion && !ejemplos && !reflexion && !dudas) {
+                alert('⚠️ Por favor, completa al menos una sección antes de descargar.');
+                return;
+            }
+            
+            // Crear contenido HTML para descargar
+            const contenido = `
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Derechos Humanos - ${nombre}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f0f8ff;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #244b5a;
+            color: white;
+            border-radius: 10px;
+        }
+        .student-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #db6015;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #244b5a;
+            margin-bottom: 10px;
+        }
+        .section-content {
+            line-height: 1.6;
+            color: #333;
+            white-space: pre-wrap;
+        }
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>DERECHOS HUMANOS</h1>
+        <p>Tarea / Investigación - Escolaris</p>
+    </div>
+    
+    <div class="student-info">
+        <p><strong>Estudiante:</strong> ${nombre}</p>
+        <p><strong>Fecha:</strong> ${document.getElementById('studentDate').value}</p>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">1. Definición</div>
+        <div class="section-content">${definicion || 'No completado'}</div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">2. Ejemplos de derechos humanos</div>
+        <div class="section-content">${ejemplos || 'No completado'}</div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">3. Reflexión</div>
+        <div class="section-content">${reflexion || 'No completado'}</div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">4. Dudas</div>
+        <div class="section-content">${dudas || 'No completado'}</div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Escolaris - Trabajo completado el ${new Date().toLocaleDateString('es-ES')}</p>
+    </div>
+</body>
+</html>
+            `;
+            
+            // Crear y descargar el archivo
+            const blob = new Blob([contenido], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DerechosHumanos_${nombre.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('✅ ¡Trabajo descargado exitosamente!');
+        }
+        
+        function mostrarModalLimpiar() {
+            document.getElementById('modalLimpiar').classList.add('active');
+        }
+        
+        function cerrarModal() {
+            document.getElementById('modalLimpiar').classList.remove('active');
+        }
+        
+        function limpiarFormulario() {
+            document.getElementById('definicion').value = '';
+            document.getElementById('ejemplos').value = '';
+            document.getElementById('reflexion').value = '';
+            document.getElementById('dudas').value = '';
+            cerrarModal();
+            alert('✅ Formulario limpiado correctamente.');
+        }
+        
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modalLimpiar').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarModal();
+            }
+        });
+    </script>
+</body>
+</html>
